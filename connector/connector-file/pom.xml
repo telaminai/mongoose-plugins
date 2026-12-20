@@ -4,7 +4,7 @@
     <parent>
         <groupId>com.telamin</groupId>
         <artifactId>mongoose-plugins</artifactId>
-        <version>1.1.2-SNAPSHOT</version>
+        <version>1.1.4</version>
         <relativePath>../../pom.xml</relativePath>
     </parent>
 
@@ -18,6 +18,12 @@
     </properties>
 
     <dependencies>
+        <!-- StateJson: JSON lines for LineMapper and JsonLineSink (java.time as ISO strings). Brings jackson-databind. -->
+        <dependency>
+            <groupId>com.telamin</groupId>
+            <artifactId>lib-jsonserialiser</artifactId>
+            <version>${project.version}</version>
+        </dependency>
         <dependency>
             <groupId>com.telamin</groupId>
             <artifactId>mongoose-test-support</artifactId>
