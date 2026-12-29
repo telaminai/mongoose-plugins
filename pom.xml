@@ -21,14 +21,16 @@
     <url>https://github.com/gregv12/fluxtion-server-plugins</url>
 
     <properties>
+        <snappy.version>1.1.10.9</snappy.version>
+        <guava.version>33.7.2-jre</guava.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
         <fluxtion.bom.version>1.1.0</fluxtion.bom.version>
         <fluxtion.runtime.version>1.2.0</fluxtion.runtime.version>
         <mongoose.version>1.4.0</mongoose.version>
-        <log4j2.version>2.24.3</log4j2.version>
+        <log4j2.version>2.25.5</log4j2.version>
         <lombok.version>1.18.42</lombok.version>
-        <jackson.version>2.18.2</jackson.version>
+        <jackson.version>2.18.11</jackson.version>
         <argLine>--add-exports java.base/jdk.internal.misc=ALL-UNNAMED</argLine>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
@@ -82,6 +84,32 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Keep the reviewed third-party library families aligned for all modules. -->
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-bom</artifactId>
+                <version>${log4j2.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.xerial.snappy</groupId>
+                <artifactId>snappy-java</artifactId>
+                <version>${snappy.version}</version>
+            </dependency>
+
             <!-- chronicle-analytics excluded wherever a module declares mongoose: Chronicle
                  Queue and Chronicle Map report usage to Google Analytics when that jar is on
                  the classpath. Mongoose 1.1.4+ excludes it itself; this keeps plugins free of

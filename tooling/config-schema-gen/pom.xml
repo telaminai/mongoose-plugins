@@ -20,6 +20,13 @@
     </description>
 
     <dependencies>
+        <!-- Declare this transitive pin here so downstream consumers inherit the reviewed version. -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
+        </dependency>
+
         <!-- The plugins whose config classes we reflect over. Reflection only
              needs them on the classpath (classes are loaded with initialize=false),
              so the heavy transitive runtimes (kafka/aeron/chronicle) are never

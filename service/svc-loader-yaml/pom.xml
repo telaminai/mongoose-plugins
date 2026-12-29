@@ -18,6 +18,13 @@
     </properties>
 
     <dependencies>
+        <!-- Declare this transitive pin here so downstream consumers inherit the reviewed version. -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
+        </dependency>
+
         <dependency>
             <groupId>com.telamin.fluxtion</groupId>
             <artifactId>fluxtion-builder</artifactId>
