@@ -88,12 +88,13 @@ extra:
   # Single source of truth for the plugin release version quoted in docs.
   # Referenced from Maven dependency snippets as {{ plugin_version }}.
   # Keep in sync with the <version> in the root pom.xml.
-  plugin_version: 1.0.37
+  plugin_version: 1.4.0
 
 copyright: Copyright &copy; 2025 Gregory Higgins — AGPL-3.0-only
 
 nav:
   - Home: index.md
+  - Release 1.4.0: release/1.4.0.md
   - The Telamin Stack: the-stack.md
   - Getting started: getting-started.md
   - Examples: examples.md
