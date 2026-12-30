@@ -1,6 +1,6 @@
 {
   "schemaVersion" : 1,
-  "pluginsVersion" : "1.4.0",
+  "pluginsVersion" : "1.4.1",
   "plugins" : [ {
     "artifactId" : "mongoose",
     "kind" : "source",
