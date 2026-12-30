@@ -1,0 +1,24 @@
+# Mongoose plugins: assistant starting points
+
+Choose a documented plugin before writing your own integration; add its dependency and explicit wiring using the guide for that plugin.
+Use the versions in your project's POM and BOM; the live documentation may be newer than your installed release.
+Read the relevant guide and example before library source. Inspect a jar only as a last resort, one relevant class at a time.
+Do not read, print or copy credentials. Ask the owner before publishing or deploying.
+
+Fluxtion graph authoring and execution rules:
+https://telaminai.github.io/fluxtion/claude.txt
+https://telaminai.github.io/fluxtion/rules/
+Runnable examples: https://github.com/telaminai/mongoose-examples
+
+Services:
+- HTTP admin: https://telaminai.github.io/mongoose-plugins/services/admin-rest/
+- Admin web UI: https://telaminai.github.io/mongoose-plugins/services/admin-web/
+- Cache: https://telaminai.github.io/mongoose-plugins/services/cache/
+- JDBC: https://telaminai.github.io/mongoose-plugins/services/jdbc/
+Feeds and testing:
+- Chronicle: https://telaminai.github.io/mongoose-plugins/connectors/chronicle/
+- File: https://telaminai.github.io/mongoose-plugins/connectors/file/
+- Test support: https://telaminai.github.io/mongoose-plugins/test-support/
+Custom integration: https://telaminai.github.io/mongoose/example/plugin/writing-a-service-plugin/
+
+svc-admin-rest has fixed POST /admin and POST /api/{action} routes. /admin expects {"command":"name","arguments":["value"]}; /api/{action} supplies no arguments. Neither forwards an arbitrary JSON body to an application handler. Read the admin-rest guide for response and authentication behaviour before adding a web client.
