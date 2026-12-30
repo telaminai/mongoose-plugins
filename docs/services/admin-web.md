@@ -158,6 +158,12 @@ Then point a browser at `http://127.0.0.1:8181/`.
 - Default `host` is `127.0.0.1`. For multi-host access, change explicitly and front with TLS.
 - Javalin uses SLF4J; add a binding (e.g. `log4j-slf4j2-impl`) to silence "no logger" notices in production.
 
+## Audit tail and export
+
+The audit WebSocket is a live tail, not replay. Each connection starts at the current queue tip (normally fixed before the upgrade completes); reconnecting does not recover records written while disconnected. Use the recorded audit file when investigating a gap. Do not infer complete history from a healthy connection alone.
+
+The YAML export at `GET /api/audit/file/{id}/export` terminates its last YAML document as well as separating earlier ones, so a reader can consume the final record. This container terminator is not proof that every application event was recorded. A stream-end marker is meaningful only when the recording source actually wrote it; export does not invent one. Keep the source's completeness and retention limits with the evidence.
+
 ## Performance monitoring
 
 When the mongoose server is booted with `performanceMonitoring.enabled: true` in its YAML, svc-admin-web's sampler reads `MongooseCountersService.forEachCounter` on every tick, computes per-counter rates against the previous snapshot, and bundles the result into the `/ws/monitor` payload's `throughput` field. The Dashboard renders it as the Throughput card; Services / Agents / Topology / Processor views light up with the per-entity slices, and feed / group nodes on the Topology pulse green on each non-zero rate tick.
